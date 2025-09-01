@@ -1,0 +1,23 @@
+# OpenRouter Configuration
+models:
+  - title: OpenRouter Auto
+    provider: openrouter
+    model: openrouter/auto
+    api_key: 
+      from_environment: OPENROUTER_API_KEY
+    parameters:
+      temperature: 0.7
+      max_tokens: 8000
+
+# Default settings
+default_model: openrouter/auto
+
+# API Configuration
+api_base: https://openrouter.ai/api/v1
+
+# Additional settings
+request_timeout: 120
+max_retries: 3
+
+# Context window settings
+context_window_limit: 32768

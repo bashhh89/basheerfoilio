@@ -1,0 +1,4 @@
+# AnythingLLM Configuration
+ANYTHINGLLM_API_KEY=SVS633F-3ZVMPRV-QVV0YGN-ZCKB6GQ
+# Application Settings
+NODE_ENV=development
