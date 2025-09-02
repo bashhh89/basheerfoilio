@@ -1,120 +1,126 @@
-import Link from "next/link";
+import { projectsApi } from "@/lib/data";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { projectsApi, categoriesApi } from "@/lib/data";
+import Link from "next/link";
+import { ExternalLink, Github, PlayCircle } from "lucide-react";
+import { ProjectBadge } from "@/components/project-badge";
 
 export default function PortfolioPage() {
-  const categories = categoriesApi.getAll();
-  const allProjects = projectsApi.getAll().filter(p => p.status === 'published');
+  const projects = projectsApi.getAll().filter(p => p.status === 'published');
+  const categories = [...new Set(projects.map(p => p.category))];
 
   return (
-    <div className="container py-12 md:py-24">
-      <div className="mx-auto flex max-w-5xl flex-col gap-8">
-        <div className="flex flex-col gap-2 text-center">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-            The AI Solutions Hub
+    <div className="min-h-screen py-12">
+      <ProjectBadge projectName="Interactive Portfolio Showcase" />
+      <div className="container">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h1 className="text-4xl font-bold tracking-tight mb-4">
+            My Portfolio
           </h1>
-          <p className="text-muted-foreground md:text-lg max-w-3xl mx-auto">
-            These aren't just demos – they're production-ready solutions that can be customized 
-            to your specific needs or licensed for immediate implementation.
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            Here's a showcase of my AI-powered solutions and projects that are transforming how businesses operate.
           </p>
         </div>
 
-        <Tabs defaultValue={categories[0]?.slug || "all"} className="w-full">
-          <TabsList className="w-full justify-start mb-8 overflow-x-auto">
-            <TabsTrigger value="all">All Projects</TabsTrigger>
-            {categories.map((category) => (
-              <TabsTrigger key={category.id} value={category.slug}>
-                {category.name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-
-          <TabsContent value="all" className="mt-0">
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {allProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </div>
-            {allProjects.length === 0 && (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">No projects published yet.</p>
-              </div>
-            )}
-          </TabsContent>
-
+        {/* Categories Filter */}
+        <div className="flex flex-wrap justify-center gap-2 mb-12">
+          <Button variant="outline" className="mb-2">All Projects</Button>
           {categories.map((category) => (
-            <TabsContent key={category.id} value={category.slug} className="mt-0">
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {projectsApi.getByCategory(category.slug).map((project) => (
-                  <ProjectCard key={project.id} project={project} />
-                ))}
-              </div>
-              {projectsApi.getByCategory(category.slug).length === 0 && (
-                <div className="text-center py-12">
-                  <p className="text-muted-foreground">No projects in this category yet.</p>
-                </div>
-              )}
-            </TabsContent>
+            <Button key={category} variant="ghost" className="mb-2">
+              {category}
+            </Button>
           ))}
-        </Tabs>
+        </div>
 
-        {/* Call to Action */}
-        <div className="mt-12 flex flex-col items-center gap-6 rounded-lg border p-8 text-center">
-          <h2 className="text-2xl font-bold">Need a Custom Solution?</h2>
-          <p className="text-muted-foreground max-w-2xl">
-            Don't see exactly what you need? I specialize in building custom AI solutions 
-            tailored to your specific business requirements.
+        {/* Projects Grid */}
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <Card key={project.id} className="h-full flex flex-col group hover:shadow-lg transition-all duration-300">
+              <CardHeader>
+                <div className="flex items-start justify-between mb-2">
+                  <Badge variant="secondary">{project.category}</Badge>
+                  {project.featured && (
+                    <Badge className="bg-gradient-to-r from-orange-500 to-red-500">Featured</Badge>
+                  )}
+                </div>
+                <CardTitle className="group-hover:text-primary transition-colors">
+                  {project.title}
+                </CardTitle>
+                <CardDescription>{project.shortDescription}</CardDescription>
+              </CardHeader>
+
+              <CardContent className="flex-1 flex flex-col">
+                <p className="text-sm text-muted-foreground mb-4 flex-1">
+                  {project.longDescription}
+                </p>
+
+                {/* Features */}
+                <div className="mb-4">
+                  <h4 className="text-sm font-medium mb-2">Key Features:</h4>
+                  <div className="flex flex-wrap gap-1">
+                    {project.features.slice(0, 3).map((feature, index) => (
+                      <Badge key={index} variant="outline" className="text-xs">
+                        {feature}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Technologies */}
+                <div className="mb-6">
+                  <h4 className="text-sm font-medium mb-2">Technologies:</h4>
+                  <div className="flex flex-wrap gap-1">
+                    {project.technologies.slice(0, 4).map((tech, index) => (
+                      <span key={index} className="px-2 py-1 text-xs bg-muted rounded-md">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-2 mt-auto">
+                  {project.demoUrl && (
+                    <Link href={project.demoUrl} target="_blank" className="flex-1">
+                      <Button className="w-full" size="sm">
+                        <PlayCircle className="w-4 h-4 mr-2" />
+                        Try Demo
+                      </Button>
+                    </Link>
+                  )}
+                  <Link href="/contact" className="flex-1">
+                    <Button variant="outline" size="sm" className="w-full">
+                      Get Quote
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* CTA Section */}
+        <div className="text-center mt-16">
+          <h2 className="text-2xl font-bold mb-4">Ready to Start Your Project?</h2>
+          <p className="text-muted-foreground mb-6">
+            Let's discuss how I can help you build amazing AI solutions for your business.
           </p>
-          <Link href="/contact">
-            <Button size="lg">Schedule a Consultation</Button>
-          </Link>
+          <div className="flex gap-4 justify-center">
+            <Link href="/contact">
+              <Button size="lg">
+                Get Started
+              </Button>
+            </Link>
+            <Link href="/about">
+              <Button size="lg" variant="outline">
+                Learn More About Me
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
     </div>
-  );
-}
-
-function ProjectCard({ project }: { project: any }) {
-  return (
-    <Card className="flex flex-col">
-      <CardHeader>
-        <CardTitle>{project.title}</CardTitle>
-        <CardDescription>{project.shortDescription}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex-1">
-        <p className="text-sm text-muted-foreground mb-4">
-          {project.longDescription}
-        </p>
-        <div className="flex flex-col gap-2">
-          <h4 className="text-sm font-medium">Key Features:</h4>
-          <ul className="text-sm text-muted-foreground space-y-1 list-disc pl-4">
-            {project.features.map((feature: string, i: number) => (
-              <li key={i}>{feature}</li>
-            ))}
-          </ul>
-        </div>
-        {project.technologies.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-3">
-            {project.technologies.slice(0, 4).map((tech: string, i: number) => (
-              <span key={i} className="px-2 py-1 text-xs bg-muted rounded-md">
-                {tech}
-              </span>
-            ))}
-          </div>
-        )}
-      </CardContent>
-      <CardFooter className="flex gap-2">
-        {project.demoUrl && (
-          <Link href={project.demoUrl}>
-            <Button>Try Live Demo</Button>
-          </Link>
-        )}
-        <Link href="/contact">
-          <Button variant="outline">Get a Quote</Button>
-        </Link>
-      </CardFooter>
-    </Card>
   );
 }

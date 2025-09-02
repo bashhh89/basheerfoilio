@@ -7,7 +7,6 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useAuth } from '@/contexts/auth-context';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -15,7 +14,6 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
-  const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,10 +21,15 @@ export default function LoginPage() {
     setError(null);
 
     try {
-      await login(email, password);
-      router.push('/dashboard');
+      // Simple login for demo purposes
+      if (email === 'demo@example.com' && password === 'demo123') {
+        router.push('/dashboard');
+      } else {
+        setError('Use demo@example.com / demo123 for testing');
+      }
+      setIsLoading(false);
     } catch (err) {
-      setError('Invalid email or password. Please try again.');
+      setError('Login failed. Please try again.');
       setIsLoading(false);
     }
   };
@@ -39,6 +42,9 @@ export default function LoginPage() {
           <CardDescription className="text-center">
             Enter your credentials to access your account
           </CardDescription>
+          <div className="text-xs text-muted-foreground bg-muted p-2 rounded">
+            For testing: demo@example.com / demo123
+          </div>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -79,7 +85,7 @@ export default function LoginPage() {
         <CardFooter className="flex flex-col gap-2">
           <div className="text-sm text-muted-foreground text-center">
             Don't have an account?{' '}
-            <Link href="/register" className="text-primary hover:underline">
+            <Link href="/auth/register" className="text-primary hover:underline">
               Register
             </Link>
           </div>

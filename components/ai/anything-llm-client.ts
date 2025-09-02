@@ -7,6 +7,14 @@ export class AnythingLLMClient {
   ) {
     this.baseUrl = config?.baseUrl || process.env.ANYTHINGLLM_URL || 'https://ahmad-gado.w5oak9.easypanel.host';
     this.apiKey = config?.apiKey || process.env.ANYTHINGLLM_API_KEY || 'SVS633F-3ZVMPRV-QVV0YGN-ZCKB6GQ';
+
+    // Log the configuration for debugging (only in dev)
+    if (process.env.NODE_ENV === 'development') {
+      console.log('🔧 AnythingLLM Client Config:', {
+        baseUrl: this.baseUrl,
+        hasApiKey: !!this.apiKey
+      });
+    }
   }
 
   // Authentication & User Management

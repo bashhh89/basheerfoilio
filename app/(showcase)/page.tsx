@@ -5,13 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { projectsApi } from "@/lib/data";
 import { AIInquiryHandler } from "@/components/ai/inquiry-handler";
-import { 
-  Star, 
-  MapPin, 
-  Clock, 
-  Award, 
-  Users, 
-  Briefcase, 
+import { HireMeButton } from "@/components/hire-me-button";
+import {
+  Star,
+  MapPin,
+  Clock,
+  Award,
+  Users,
+  Briefcase,
   TrendingUp,
   Code,
   Brain,
@@ -38,7 +39,8 @@ export default function HomePage() {
   const featuredProjects = projectsApi.getFeatured();
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white overflow-hidden">
+    <>
+      <div className="min-h-screen bg-[#121212] text-white overflow-hidden">
       {/* Hero Section */}
       <section className="relative">
         <div className="absolute inset-0 bg-gradient-to-b from-[#1A1A1A] via-[#121212] to-[#0A0A0A]"></div>
@@ -78,7 +80,7 @@ export default function HomePage() {
                   From Manual Work
                 </h2>
                 <p className="text-xl text-[#B0B0B0] leading-relaxed max-w-2xl">
-                  10+ years of business operations experience. I don&apos;t just build AI — I solve the real problems that drown teams in busywork.
+                  10+ years of business operations experience. I don't just build AI — I solve the real problems that drown teams in busywork.
                 </p>
               </div>
 
@@ -107,7 +109,7 @@ export default function HomePage() {
                 <Link href="/contact">
                   <Button variant="outline" className="border-[#3A3A3A] text-[#B0B0B0] hover:text-white hover:border-[#00BFA6]/50 hover:bg-[#00BFA6]/5 gap-2 px-6 py-3 rounded-lg transition-all duration-300 group">
                     <MessageSquare className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
-                    Let&apos;s Talk
+                    Let's Talk
                   </Button>
                 </Link>
               </div>
@@ -121,7 +123,7 @@ export default function HomePage() {
                   title: "Recent Results",
                   items: [
                     "AI assessment tool (20+ adaptive questions)",
-                    "SOW generator (5-minute custom proposals)", 
+                    "SOW generator (5-minute custom proposals)",
                     "Full SaaS platform with agent management"
                   ]
                 },
@@ -134,7 +136,7 @@ export default function HomePage() {
                 },
                 {
                   icon: <Zap className="w-5 h-5 text-[#3B82F6]" />,
-                  title: "Fast Turnaround", 
+                  title: "Fast Turnaround",
                   items: [
                     "Response time < 24 hours. Available as needed for immediate start."
                   ]
@@ -177,11 +179,11 @@ export default function HomePage() {
                     Business-focused AI solutions that eliminate manual bottlenecks
                   </p>
                 </div>
-                
+
                 <div className="space-y-3">
                   {[
                     "No-code required",
-                    "Immediate deployment", 
+                    "Immediate deployment",
                     "ROI-focused approach"
                   ].map((item) => (
                     <div key={item} className="flex items-center gap-2 text-sm text-[#B0B0B0] group">
@@ -211,7 +213,7 @@ export default function HomePage() {
                   },
                   {
                     icon: <Target className="w-6 h-6 text-[#FFD700]" />,
-                    title: "Business Analysis", 
+                    title: "Business Analysis",
                     description: "Deep understanding of your pain points before building any technical solutions.",
                     features: ["Process Mapping", "ROI Analysis", "Risk Assessment"]
                   },
@@ -253,7 +255,7 @@ export default function HomePage() {
           <div className="space-y-12">
             <div className="text-center space-y-4">
               <h2 className="text-3xl font-bold text-white">Featured Solutions</h2>
-              <p className="text-[#8A8A8A] max-w-2xl mx-auto">
+              <p className="text-[#8A8A8A] max-w-3xl mx-auto">
                 Real projects that are transforming how businesses operate
               </p>
             </div>
@@ -271,11 +273,11 @@ export default function HomePage() {
                           </div>
                           <span className="text-xs bg-[#2A2A2A] text-[#B0B0B0] px-2 py-1 rounded-md">{project.category}</span>
                         </div>
-                        
+
                         <p className="text-sm text-[#8A8A8A] group-hover:text-[#B0B0B0] transition-colors duration-300">
                           {project.longDescription}
                         </p>
-                        
+
                         <div className="flex flex-wrap gap-2">
                           {project.technologies.slice(0, 4).map((tech) => (
                             <span key={tech} className="text-xs bg-[#2A2A2A] text-[#B0B0B0] px-2 py-1 rounded-md transition-all duration-300 hover:bg-[#3A3A3A] hover:text-white">
@@ -285,7 +287,7 @@ export default function HomePage() {
                         </div>
                       </div>
                     </div>
-                    
+
                     <div className="p-6 bg-[#0F0F0F] flex flex-col justify-center">
                       <div className="space-y-4">
                         <div className="space-y-3">
@@ -296,7 +298,7 @@ export default function HomePage() {
                             </div>
                           ))}
                         </div>
-                        
+
                         <div className="flex gap-2">
                           {project.demoUrl && (
                             <Link href={project.demoUrl}>
@@ -344,7 +346,7 @@ export default function HomePage() {
 
             <div className="relative max-w-4xl mx-auto">
               <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-[#3B82F6] via-[#00BFA6] to-[#3B82F6]"></div>
-              
+
               <div className="space-y-8">
                 {[
                   {
@@ -353,7 +355,7 @@ export default function HomePage() {
                     description: "Pioneered AI-powered virtual assistant services",
                     achievements: [
                       "40% cost reduction through automation",
-                      "Led integration of multiple AI platforms", 
+                      "Led integration of multiple AI platforms",
                       "Built scalable AI solutions for recruitment"
                     ]
                   },
@@ -422,7 +424,7 @@ export default function HomePage() {
                     skills: ["OpenAI API", "AI Agent Development", "Prompt Engineering", "AI Consulting"]
                   },
                   {
-                    category: "Development", 
+                    category: "Development",
                     skills: ["No-Code Development", "API Integration", "Firebase", "n8n"]
                   },
                   {
@@ -456,10 +458,10 @@ export default function HomePage() {
                 Ready to Transform Your Operations?
               </h2>
               <p className="text-[#8A8A8A] max-w-2xl mx-auto">
-                If it&apos;s worth building, I&apos;ll build it. If not, you&apos;ll know in one conversation — no obligation.
+                If it's worth building, I'll build it. If not, you'll know in one conversation — no obligation.
               </p>
             </div>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/contact">
                 <Button className="bg-[#2A2A2A] hover:bg-[#2E2E2E] border border-[#3A3A3A] text-white gap-2 px-8 py-3 transition-all duration-300 hover:shadow-lg hover:shadow-[#3B82F6]/20 hover:border-[#3B82F6]/50 group">
@@ -476,7 +478,7 @@ export default function HomePage() {
             </div>
 
             <div className="pt-6 border-t border-[#2A2A2A] text-sm text-[#8A8A8A]">
-              Available for immediate start • Response time &lt; 24 hours • Based in Amman, Jordan
+              Available for immediate start • Response time {"<"} 24 hours • Based in Amman, Jordan
             </div>
           </div>
         </div>
@@ -499,5 +501,7 @@ export default function HomePage() {
         </div>
       </section>
     </div>
+    <HireMeButton />
+    </>
   );
 }

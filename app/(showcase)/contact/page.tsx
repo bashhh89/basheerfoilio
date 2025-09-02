@@ -1,11 +1,13 @@
-import Link from "next/link";
+ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AIInquiryHandler } from "@/components/ai/inquiry-handler";
+import { ProjectBadge } from "@/components/project-badge";
 
 export default function ContactPage() {
   return (
     <div className="container py-12 md:py-24">
+      <ProjectBadge projectName="AI Customer Support System" />
       <div className="mx-auto flex max-w-4xl flex-col gap-12">
         {/* Hero Section */}
         <div className="flex flex-col gap-6 text-center">
@@ -13,7 +15,7 @@ export default function ContactPage() {
             Get In <span className="text-muted-foreground">Touch</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Ready to transform your business with AI? Let's discuss how my solutions 
+            Ready to transform your business with AI? Let's discuss how my solutions
             can address your specific needs and challenges.
           </p>
         </div>

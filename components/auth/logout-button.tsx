@@ -10,7 +10,7 @@ export function LogoutButton() {
 
   const handleLogout = () => {
     logout();
-    router.push('/login');
+    router.push('/auth/login');
   };
 
   return (

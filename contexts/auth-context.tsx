@@ -59,7 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     localStorage.removeItem('isAuthenticated');
     setIsAuthenticated(false);
-    router.push('/login');
+    router.push('/auth/login');
   };
 
   return (
